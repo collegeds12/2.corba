@@ -1,0 +1,67 @@
+package com.mycompany.corbaexample;
+
+import java.util.Scanner;
+
+// Server Class
+class Server
+{
+    public String process(String name)
+    {
+        return "Hello " + name + ", Request Processed Successfully!";
+    }
+}
+
+// Broker Class
+class Broker
+{
+    Server obj;
+
+    Broker()
+    {
+        obj = new Server();
+    }
+
+    public String connectServer(String name)
+    {
+        System.out.println("Broker is connecting client to server...");
+
+        return obj.process(name);
+    }
+}
+
+// Client Class
+class Client
+{
+    Broker broker;
+
+    Client()
+    {
+        broker = new Broker();
+    }
+
+    public void sendRequest()
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Client Name: ");
+        String name = sc.nextLine();
+
+        System.out.println("Client sending request to broker...");
+
+        String result = broker.connectServer(name);
+
+        System.out.println("Response from Server:");
+        System.out.println(result);
+    }
+}
+
+// Main Class
+public class CORBAExample
+{
+    public static void main(String args[])
+    {
+        Client c = new Client();
+
+        c.sendRequest();
+    }
+}
